@@ -7,6 +7,7 @@ import Button from "../ui/Button";
 import { useState } from "react";
 import DeleteModal from "../ui/DeleteModal";
 import type { Category } from "@/types/category";
+import { toast } from "sonner";
 
 interface CategoryListAdminProps {
     slug: string
@@ -34,6 +35,7 @@ export default function CategoryListAdmin({ slug, onEditCategory, categories, on
         onDeleteCategory(selectedCategoryId);
         setIsDeleteModalOpen(false);
         setSelectedCategoryId(null);
+        toast.success("Categoria excluída com sucesso")
     }
 
     const handleCloseDeleteModal = () => {
