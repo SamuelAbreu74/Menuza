@@ -1,5 +1,6 @@
 import SideBar from "@/components/admin/SideBar";
 import { Suspense } from "react";
+import { Toaster } from "sonner";
 
 interface AdminLayoutProps {
     children: React.ReactNode;
@@ -20,6 +21,7 @@ export default function AdminLayout({ children, params }: AdminLayoutProps) {
 
             <main className="flex-1 p-6 md:p-10 overflow-y-auto">
                 {children}
+                <Toaster position="bottom-right" richColors />
             </main>
         </div>
     );

@@ -12,6 +12,7 @@ import { listAllCategories, createCategory, editCategory, deleteCategory } from 
 import type { SubmitEvent } from "react";
 import { useEffect } from "react";
 import { useCategories } from "@/hooks/useCategories";
+import { toast } from "sonner";
 
 interface CategoryAdminClientPageProps {
     slug: string;
@@ -61,10 +62,10 @@ export default function CategoryAdminClientPage({
     // Edita uma categoria
     const handleSubmitEditCategory = (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
-        if (!restaurant?.restaurant.id) return;
+        if (!restaurant?.restaurant.id) return toast.error("Restaurante não encontrado");
 
         const name = categoryName.trim()
-        if (!name) return;
+        if (!name) return toast.error("Nome da categoria inválido");
 
         editCategory(restaurant.restaurant.id, selectedCategoryId!, {
             name: name,
@@ -73,9 +74,9 @@ export default function CategoryAdminClientPage({
 
         const category = categories.find((category) => category.id === selectedCategoryId);
 
-        if (!category) return;
+        if (!category) return toast.error("Categoria não encontrada");
 
-
+        toast.success("Categoria editada com sucesso")
         handleCloseModal();
     }
 
@@ -83,10 +84,10 @@ export default function CategoryAdminClientPage({
     const handleSubmitNewCategory = (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault()
 
-        if (!restaurant?.restaurant.id) return;
+        if (!restaurant?.restaurant.id) return toast.error("Restaurante não encontrado");
 
         const name = categoryName.trim()
-        if (!name) return;
+        if (!name) return toast.error("Nome da categoria inválido");
 
         // criar objeto da categoria
         createCategory(restaurant.restaurant.id, {
@@ -94,15 +95,15 @@ export default function CategoryAdminClientPage({
             icon: selectedIcon,
         });
 
+        toast.success("Categoria criada com sucesso")
         handleCloseModal();
     };
 
     // Deletar categoria
     const handleDeleteCategory = (id: string) => {
-        if (!restaurant?.restaurant.id) return;
+        if (!restaurant?.restaurant.id) return toast.error("Restaurante não encontrado");
 
         deleteCategory(restaurant.restaurant.id, id);
-
 
     };
 
